@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 venv/
 .venv/
+
+# Telegram Serverless
+.tgcloud/
+node_modules/

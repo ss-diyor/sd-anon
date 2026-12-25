@@ -1,0 +1,78 @@
+import { api } from 'sdk';
+import { OWNER_ID } from './config.js';
+import * as queries from './queries.js';
+import { contentPreview, esc, parseCommand } from './text.js';
+
+/** Oddiy foydalanuvchidan kelgan xabar: /start yoki owner'ga yetkaziladigan xabar. */
+export async function handleUserMessage(message) {
+  const command = parseCommand(message);
+  if (command?.name === 'start') return cmdStart(message, command.args);
+  return forwardToOwner(message);
+}
+
+async function cmdStart(message, args) {
+  await queries.upsertUser({
+    telegramId: message.from.id,
+    username: message.from.username ?? null,
+    firstName: message.from.first_name ?? null,
+    // Haqiqiy ?start= linklarida faqat shu belgilar bo'ladi; qolgani qo'lda yozilgan.
+    sourceCode: /^[A-Za-z0-9_-]{1,64}$/.test(args) ? args : null,
+  });
+
+  await api.sendMessage({
+    chat_id: message.chat.id,
+    text:
+      '👋 Salom!\n\n' +
+      'Bu yerga istalgan savol, fikr yoki xabaringizni yozishingiz mumkin — ' +
+      'u bot egasiga yetkaziladi.\n\n' +
+      '✍️ Xabaringizni yozing:',
+  });
+}
+
+async function forwardToOwner(message) {
+  const sourceCode = await queries.getUserLastSource(message.from.id);
+
+  let copy;
+  try {
+    copy = await api.copyMessage({
+      chat_id: OWNER_ID,
+      from_chat_id: message.chat.id,
+      message_id: message.message_id,
+    });
+  } catch (e) {
+    console.error(e);
+    await api.sendMessage({
+      chat_id: message.chat.id,
+      text: "⚠️ Xabaringizni yetkazib bo'lmadi. Keyinroq yoki boshqa turdagi xabar bilan urinib ko'ring.",
+    });
+    return;
+  }
+
+  // Nusxa yetib borishi bilan saqlaymiz: keyingi qadam xato bersa ham owner javob bera oladi.
+  const id = await queries.saveMessage({
+    senderTelegramId: message.from.id,
+    senderUsername: message.from.username ?? null,
+    senderFirstName: message.from.first_name ?? null,
+    sourceCode,
+    userMessageId: message.message_id,
+    ownerMessageId: copy.message_id,
+    contentPreview: contentPreview(message),
+  });
+
+  const info = await api.sendMessage({
+    chat_id: OWNER_ID,
+    text:
+      '📩 <b>Yangi anonim xabar</b>\n' +
+      `📍 Manba: <b>${esc(sourceCode ?? "noma'lum")}</b>\n\n` +
+      '↩️ Javob berish uchun shu xabarga (yoki yuqoridagi nusxaga) reply qiling.\n' +
+      '🔎 Yuboruvchini bilish uchun shu xabarga <code>/whois</code> deb reply qiling.',
+    parse_mode: 'HTML',
+    reply_parameters: { message_id: copy.message_id },
+  });
+  await queries.setInfoMessageId(id, info.message_id);
+
+  await api.sendMessage({
+    chat_id: message.chat.id,
+    text: '✅ Xabaringiz yuborildi. Javob kelsa shu yerga keladi.',
+  });
+}
