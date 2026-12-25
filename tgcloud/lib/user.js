@@ -23,8 +23,9 @@ async function cmdStart(message, args) {
   await api.sendMessage({
     chat_id: message.chat.id,
     text:
-      'Assalomu alaykum, qadamlariga hasanot.\n' +
-      'Istalgan savol, fikr yoki xabaringizni yozing, u bot egasiga yetkaziladi.',
+      '<tg-emoji emoji-id="5785135405124816443">👋</tg-emoji> Assalomu alaykum, qadamlariga hasanot.\n\n' +
+      'Istalgan savol, fikr yoki xabaringizni yozishingiz mumkin <tg-emoji emoji-id="5233567011958697078">🤗</tg-emoji>',
+    parse_mode: 'HTML',
   });
 }
 
