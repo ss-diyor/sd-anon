@@ -1,3 +1,5 @@
+import { kv } from 'sdk';
+
 // Oddiy emoji -> premium emoji ID'si. Boshqasiga almashtirish uchun botga
 // /emoji yuborib ID oling va shu yerga yozing. Qatorni o'chirsangiz, oddiy emoji chiqadi.
 // Ishlashi uchun bot egasida (BotFather'dagi akkauntda) Telegram Premium bo'lishi kerak.
@@ -32,4 +34,46 @@ export function premium(html) {
     Object.hasOwn(PREMIUM, match)
       ? `<tg-emoji emoji-id="${PREMIUM[match]}">${match}</tg-emoji>`
       : match);
+}
+
+// Foydalanuvchi xabarlarida navbat bilan almashadigan emojilar: [ID, zaxira emoji].
+// Har bir foydalanuvchi ro'yxatni boshidan oxirigacha ko'radi, keyin yana boshidan.
+export const ROTATING = {
+  startBegin: [
+    ['5785135405124816443', '👋'],
+    ['5402383085234822937', '🐶'],
+    ['5382124420284296102', '👋'],
+    ['5368650906013278258', '👋'],
+    ['5366271884973319204', '👋'],
+  ],
+  startEnd: [
+    ['5233567011958697078', '🤗'],
+    ['5456318008932703042', '🤔'],
+    ['5217685386834225730', '🥹'],
+    ['5443050056091455916', '🥺'],
+    ['5469629323763796670', '🙄'],
+  ],
+  sent: [
+    ['5244683263494069880', '💻'],
+    ['5467645615808716329', '✈️'],
+    ['5188220493844477123', '🤩'],
+    ['5963062542849806351', '😊'],
+    ['5447283111433906075', '🙏'],
+  ],
+};
+
+/** Shu foydalanuvchi uchun ro'yxatdagi navbatdagi emoji. */
+export async function nextEmoji(name, userId) {
+  const list = ROTATING[name];
+  let turn = 0;
+  if (list.length > 1) {
+    try {
+      const count = await kv.incr(`emoji:${name}:${userId}`, 1, { ttl: 30 * 24 * 3600 });
+      turn = (count - 1) % list.length;
+    } catch (e) {
+      console.error(e); // navbat saqlanmasa ham xabar ketishi kerak
+    }
+  }
+  const [id, emoji] = list[turn];
+  return `<tg-emoji emoji-id="${id}">${emoji}</tg-emoji>`;
 }

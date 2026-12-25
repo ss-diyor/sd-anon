@@ -1,6 +1,6 @@
 import { api } from 'sdk';
 import { OWNER_ID } from './config.js';
-import { premium } from './emoji.js';
+import { nextEmoji, premium } from './emoji.js';
 import * as queries from './queries.js';
 import { contentPreview, esc, parseCommand } from './text.js';
 
@@ -20,11 +20,13 @@ async function cmdStart(message, args) {
     sourceCode: /^[A-Za-z0-9_-]{1,64}$/.test(args) ? args : null,
   });
 
+  const begin = await nextEmoji('startBegin', message.from.id);
+  const end = await nextEmoji('startEnd', message.from.id);
   await api.sendMessage({
     chat_id: message.chat.id,
     text:
-      '<tg-emoji emoji-id="5785135405124816443">👋</tg-emoji> Assalomu alaykum, qadamlariga hasanot\n\n' +
-      'Istalgan savol, fikr yoki xabaringizni yozishingiz mumkin <tg-emoji emoji-id="5233567011958697078">🤗</tg-emoji>',
+      `${begin} Assalomu alaykum, qadamlariga hasanot\n\n` +
+      `Istalgan savol, fikr yoki xabaringizni yozishingiz mumkin ${end}`,
     parse_mode: 'HTML',
   });
 }
@@ -74,7 +76,7 @@ async function forwardToOwner(message) {
 
   await api.sendMessage({
     chat_id: message.chat.id,
-    text: '<tg-emoji emoji-id="5244683263494069880">💻</tg-emoji> Xabaringiz yuborildi, tez orada javob kelib qoladi)',
+    text: `${await nextEmoji('sent', message.from.id)} Xabaringiz yuborildi, tez orada javob kelib qoladi)`,
     parse_mode: 'HTML',
   });
 }
