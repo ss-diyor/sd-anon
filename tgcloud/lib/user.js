@@ -22,10 +22,8 @@ async function cmdStart(message, args) {
   await api.sendMessage({
     chat_id: message.chat.id,
     text:
-      '👋 Salom!\n\n' +
-      'Bu yerga istalgan savol, fikr yoki xabaringizni yozishingiz mumkin — ' +
-      'u bot egasiga yetkaziladi.\n\n' +
-      '✍️ Xabaringizni yozing:',
+      'Assalomu alaykum, qadamlariga hasanot.\n' +
+      'Istalgan savol, fikr yoki xabaringizni yozing, u bot egasiga yetkaziladi.',
   });
 }
 
