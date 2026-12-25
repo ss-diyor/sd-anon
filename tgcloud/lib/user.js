@@ -1,5 +1,6 @@
 import { api } from 'sdk';
 import { OWNER_ID } from './config.js';
+import { premium } from './emoji.js';
 import * as queries from './queries.js';
 import { contentPreview, esc, parseCommand } from './text.js';
 
@@ -41,7 +42,8 @@ async function forwardToOwner(message) {
     console.error(e);
     await api.sendMessage({
       chat_id: message.chat.id,
-      text: "⚠️ Xabaringizni yetkazib bo'lmadi. Keyinroq yoki boshqa turdagi xabar bilan urinib ko'ring.",
+      text: premium("⚠️ Xabaringizni yetkazib bo'lmadi. Keyinroq yoki boshqa turdagi xabar bilan urinib ko'ring."),
+      parse_mode: 'HTML',
     });
     return;
   }
@@ -59,11 +61,11 @@ async function forwardToOwner(message) {
 
   const info = await api.sendMessage({
     chat_id: OWNER_ID,
-    text:
+    text: premium(
       '📩 <b>Yangi anonim xabar</b>\n' +
       `📍 Manba: <b>${esc(sourceCode ?? "noma'lum")}</b>\n\n` +
       '↩️ Javob berish uchun shu xabarga (yoki yuqoridagi nusxaga) reply qiling.\n' +
-      '🔎 Yuboruvchini bilish uchun shu xabarga <code>/whois</code> deb reply qiling.',
+      '🔎 Yuboruvchini bilish uchun shu xabarga <code>/whois</code> deb reply qiling.'),
     parse_mode: 'HTML',
     reply_parameters: { message_id: copy.message_id },
   });
@@ -71,6 +73,7 @@ async function forwardToOwner(message) {
 
   await api.sendMessage({
     chat_id: message.chat.id,
-    text: '✅ Xabaringiz yuborildi. Javob kelsa shu yerga keladi.',
+    text: premium('✅ Xabaringiz yuborildi. Javob kelsa shu yerga keladi.'),
+    parse_mode: 'HTML',
   });
 }

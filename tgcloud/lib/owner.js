@@ -1,4 +1,5 @@
 import { api } from 'sdk';
+import { premium } from './emoji.js';
 import * as queries from './queries.js';
 import { esc, parseCommand } from './text.js';
 
@@ -8,6 +9,7 @@ const commands = {
   sources: cmdSources,
   stats: cmdStats,
   whois: cmdWhois,
+  emoji: cmdEmoji,
 };
 
 /** Bot egasidan kelgan xabar: komanda yoki foydalanuvchiga javob. */
@@ -22,7 +24,7 @@ export async function handleOwnerMessage(message) {
 function answer(message, html) {
   return api.sendMessage({
     chat_id: message.chat.id,
-    text: html,
+    text: premium(html),
     parse_mode: 'HTML',
     link_preview_options: { is_disabled: true },
   });
@@ -42,7 +44,8 @@ async function cmdStart(message) {
     '/newsource kod nom — yangi manba link yaratish\n' +
     '/sources — barcha manbalar statistikasi\n' +
     '/stats — umumiy statistika\n' +
-    '/whois — (xabarga reply qilib) yuboruvchini bilish');
+    '/whois — (xabarga reply qilib) yuboruvchini bilish\n' +
+    "/emoji — premium emoji ID'sini olish");
 }
 
 async function cmdNewSource(message, args) {
@@ -122,6 +125,31 @@ async function cmdWhois(message) {
     `📍 Manba: <b>${esc(record.sourceCode ?? "noma'lum")}</b>\n` +
     `🕒 Yuborilgan: ${sentAt} (UTC)\n` +
     `↩️ Javob berilgan: ${record.replied ? '✅ ha' : "❌ yo'q"}`);
+}
+
+/** Komanda yonidagi yoki reply qilingan xabardagi premium emojilarning ID'lari. */
+async function cmdEmoji(message) {
+  const emojis = new Map();
+  for (const m of [message, message.reply_to_message]) {
+    const text = m?.text ?? m?.caption ?? '';
+    for (const e of m?.entities ?? m?.caption_entities ?? []) {
+      if (e.type === 'custom_emoji') {
+        emojis.set(e.custom_emoji_id, text.slice(e.offset, e.offset + e.length));
+      }
+    }
+  }
+
+  if (!emojis.size) {
+    await answer(message,
+      'Foydalanish: <code>/emoji</code> yoniga premium emojilarni yozing ' +
+      'yoki ular bor xabarga reply qilib <code>/emoji</code> deb yozing.');
+    return;
+  }
+
+  // Telegram bitta xabarda 100 tagacha entity qabul qiladi, har qatorda 2 tadan bor.
+  const lines = [...emojis].slice(0, 50).map(([id, emoji]) =>
+    `<tg-emoji emoji-id="${id}">${esc(emoji)}</tg-emoji> <code>${id}</code>`);
+  await answer(message, lines.join('\n'));
 }
 
 async function replyToSender(message) {
