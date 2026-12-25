@@ -23,7 +23,7 @@ async function cmdStart(message, args) {
   await api.sendMessage({
     chat_id: message.chat.id,
     text:
-      '<tg-emoji emoji-id="5785135405124816443">👋</tg-emoji> Assalomu alaykum, qadamlariga hasanot.\n\n' +
+      '<tg-emoji emoji-id="5785135405124816443">👋</tg-emoji> Assalomu alaykum, qadamlariga hasanot\n\n' +
       'Istalgan savol, fikr yoki xabaringizni yozishingiz mumkin <tg-emoji emoji-id="5233567011958697078">🤗</tg-emoji>',
     parse_mode: 'HTML',
   });
@@ -74,7 +74,7 @@ async function forwardToOwner(message) {
 
   await api.sendMessage({
     chat_id: message.chat.id,
-    text: premium('✅ Xabaringiz yuborildi. Javob kelsa shu yerga keladi.'),
+    text: '<tg-emoji emoji-id="5244683263494069880">💻</tg-emoji> Xabaringiz yuborildi, tez orada javob kelib qoladi)',
     parse_mode: 'HTML',
   });
 }
