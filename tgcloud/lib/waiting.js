@@ -3,21 +3,14 @@ import { premium } from './emoji.js';
 import { ART, HISTORY } from './facts.js';
 import { esc } from './text.js';
 
-// Bitta odamga shuncha soatda ko'pi bilan bitta ma'lumot boradi.
-const PAUSE_HOURS = 3;
-
 /**
  * Tasdiq xabarini tarixiy ma'lumot yoki san'at asari bilan birga yuboradi.
- * Hozir ma'lumot navbati bo'lmasa yoki yuborib bo'lmasa false qaytaradi:
- * shunda chaqiruvchi oddiy tasdiqni yuborishi kerak.
+ * Yuborib bo'lmasa false qaytaradi: shunda chaqiruvchi oddiy tasdiqni yuborishi kerak.
  */
 export async function sendWithFact(message, confirmation) {
   try {
-    const userId = message.from.id;
-    if (!await kv.add(`fact:pause:${userId}`, 1, { ttl: PAUSE_HOURS * 3600 })) return false;
-
     // Tarix va san'at navbat bilan: 1-tarix, 1-san'at, 2-tarix, 2-san'at...
-    const turn = await kv.incr(`fact:turn:${userId}`) - 1;
+    const turn = await kv.incr(`fact:turn:${message.from.id}`) - 1;
     const step = Math.floor(turn / 2);
     if (turn % 2 === 0) {
       await sendHistory(message.chat.id, confirmation, HISTORY[step % HISTORY.length]);
@@ -40,6 +33,20 @@ function sendHistory(chatId, confirmation, fact) {
 }
 
 async function sendArt(chatId, confirmation, art) {
+  const html =
+    `${confirmation}\n\n${premium('🎨')} <b>Javob kelguncha:</b> ` +
+    `“${esc(art.title)}”, ${esc(art.author)}, ${esc(art.year)}\n${esc(art.text)}`;
+
+  if (art.link) {
+    await api.sendMessage({
+      chat_id: chatId,
+      text: `${html}\n<a href="${esc(art.link)}">Asarni ko'rish</a>`,
+      parse_mode: 'HTML',
+      link_preview_options: { url: art.link, prefer_large_media: true, show_above_text: true },
+    });
+    return;
+  }
+
   // Birinchi marta rasmni Telegram havoladan oladi, keyin o'zidagi nusxasini ishlatamiz.
   const cacheKey = `fact:photo:${art.key}`;
   const fileId = await kv.get(cacheKey);
@@ -48,9 +55,7 @@ async function sendArt(chatId, confirmation, art) {
     sent = await api.sendPhoto({
       chat_id: chatId,
       photo: fileId ?? art.photo,
-      caption:
-        `${confirmation}\n\n${premium('🎨')} <b>Javob kelguncha:</b> ` +
-        `“${esc(art.title)}”, ${esc(art.author)}, ${esc(art.year)}\n${esc(art.text)}`,
+      caption: html,
       parse_mode: 'HTML',
     });
   } catch (e) {

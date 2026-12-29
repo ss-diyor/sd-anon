@@ -1,5 +1,5 @@
 // Foydalanuvchi javob kutayotganda ko'radigan ma'lumotlar. Matnlar oddiy matn, HTML emas.
-// Yangisini ro'yxat oxiriga qo'shing: odamlar tartib bo'yicha ko'radi.
+// Odamlar ularni ro'yxatdagi tartib bo'yicha ko'radi.
 
 export const HISTORY = [
   "“Algoritm” so'zi buyuk olim Al-Xorazmiy ismining lotincha “Algoritmi” shaklidan kelib chiqqan.",
@@ -34,13 +34,20 @@ export const HISTORY = [
   "Xufu ehromi 3700 yildan ortiq vaqt davomida dunyodagi eng baland inshoot bo'lib turgan.",
 ];
 
-// Rasmlar Wikimedia Commons'dan, hammasi public domain. key o'zgarmasligi kerak:
-// Telegram'ga bir marta yuklangan rasm shu nom bilan eslab qolinadi.
+// photo: rasm fayl sifatida yuboriladi. Faqat public domain rasmlar uchun (hozirgilari Wikimedia Commons'dan).
+//   key o'zgarmasligi kerak: Telegram'ga bir marta yuklangan rasm shu nom bilan eslab qolinadi.
+// link: rasm o'rniga shu sahifaning havolasi va ko'rinishi chiqadi. Mualliflik huquqi hali
+//   amalda bo'lgan asarlar uchun, masalan Dali (1989-yilda vafot etgan).
 export const ART = [
   {
     key: "starry", title: "Yulduzli tun", author: "Vinsent van Gog", year: "1889",
     text: "Osmon rassom davolanayotgan shifoxona derazasidan ko'rinadi, qishloqni esa u tasavvuridan qo'shgan.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/VanGogh-starry_night_ballance1.jpg/1280px-VanGogh-starry_night_ballance1.jpg",
+  },
+  {
+    title: "Xotiraning doimiyligi", author: "Salvador Dali", year: "1931",
+    text: "Erib oqayotgan soatlar ko'pincha vaqtning nisbiyligi ramzi deb talqin qilinadi. Asar 1934-yildan beri Nyu-Yorkdagi MoMA muzeyida.",
+    link: "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
   },
   {
     key: "sherdor", title: "Registondagi Sherdor madrasasi", author: "Vasiliy Vereshchagin", year: "1869–1870",
@@ -58,6 +65,11 @@ export const ART = [
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/1280px-Tsunami_by_hokusai_19th_century.jpg",
   },
   {
+    title: "Fillarni aks ettirgan oqqushlar", author: "Salvador Dali", year: "1937",
+    text: "Suvga diqqat bilan qarang: oqqushlar va daraxtlarning aksi fillarga aylanadi.",
+    link: "https://en.wikipedia.org/wiki/Swans_Reflecting_Elephants",
+  },
+  {
     key: "almond", title: "Gullagan bodom", author: "Vinsent van Gog", year: "1890",
     text: "Rassom bu asarni yangi tug'ilgan jiyani sharafiga chizgan. Bolaga uning ismini qo'yishgan edi.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Vincent_van_Gogh_-_Almond_blossom_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_Almond_blossom_-_Google_Art_Project.jpg",
@@ -71,6 +83,11 @@ export const ART = [
     key: "mona", title: "Mona Liza", author: "Leonardo da Vinchi", year: "XVI asr boshi",
     text: "1911-yilda asar Luvrdan o'g'irlangan va ikki yil o'g'rining uyida turgan. Uning shuhratiga bu voqea ham hissa qo'shgan.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1280px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+  },
+  {
+    title: "Sferalar Galateyasi", author: "Salvador Dali", year: "1952",
+    text: "Dali rafiqasi Galaning portretini havoda muallaq turgan sharlardan yig'gan.",
+    link: "https://en.wikipedia.org/wiki/Galatea_of_the_Spheres",
   },
   {
     key: "dnepr", title: "Dneprdagi oydin kecha", author: "Arxip Kuinji", year: "1880",
@@ -88,6 +105,11 @@ export const ART = [
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/1280px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg",
   },
   {
+    title: "Omar-telefon", author: "Salvador Dali", year: "1938",
+    text: "Go'shagi o'rnida omar turgan haqiqiy telefon. Dali uni ingliz shoiri Edvard Jeyms uchun yaratgan.",
+    link: "https://www.tate.org.uk/art/artworks/dali-lobster-telephone-t03257",
+  },
+  {
     key: "amir", title: "Buxoro amiri Olimxon", author: "Sergey Prokudin-Gorskiy", year: "1911",
     text: "Bu bo'yalgan surat emas, haqiqiy rangli fotosurat: kadr qizil, yashil va ko'k filtrlar orqali uch marta olingan.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Prokudin-Gorskii-19.jpg/1280px-Prokudin-Gorskii-19.jpg",
@@ -101,6 +123,11 @@ export const ART = [
     key: "impression", title: "Taassurot. Quyosh chiqishi", author: "Klod Mone", year: "1872",
     text: "Impressionizm oqimi o'z nomini aynan shu asardan olgan.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg",
+  },
+  {
+    title: "Narsissning o'zgarishi", author: "Salvador Dali", year: "1937",
+    text: "Chapda ko'l bo'yida engashgan Narsiss, o'ngda esa uning qomatini takrorlagan, tuxum ushlagan tosh qo'l.",
+    link: "https://en.wikipedia.org/wiki/Metamorphosis_of_Narcissus",
   },
   {
     key: "bears", title: "Qarag'ayzorda tong", author: "Ivan Shishkin", year: "1889",
@@ -118,6 +145,11 @@ export const ART = [
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Van_Gogh_-_Terrace_of_a_Caf%C3%A9_at_Night_%28Place_du_Forum%29_1888.jpg/1280px-Van_Gogh_-_Terrace_of_a_Caf%C3%A9_at_Night_%28Place_du_Forum%29_1888.jpg",
   },
   {
+    title: "Chupa Chups logotipi", author: "Salvador Dali", year: "1969",
+    text: "Mashhur konfetning logotipini ham aynan Dali chizgan.",
+    link: "https://en.wikipedia.org/wiki/Chupa_Chups",
+  },
+  {
     key: "meninas", title: "Las-Meninas", author: "Diyego Velaskes", year: "1656",
     text: "Orqadagi ko'zguga qarang: unda qirol va qirolichaning aksi ko'rinadi.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/1280px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
@@ -131,6 +163,11 @@ export const ART = [
     key: "shower", title: "Sin-Oxasi ko'prigi uzra jala", author: "Utagava Xirosige", year: "1857",
     text: "Keyinchalik Van Gog bu asarning moybo'yoqdagi nusxasini chizgan.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Utagawa_Hiroshige_-_Evening_Shower_at_Atake_and_the_Great_Bridge.jpg/1280px-Utagawa_Hiroshige_-_Evening_Shower_at_Atake_and_the_Great_Bridge.jpg",
+  },
+  {
+    title: "Fillar", author: "Salvador Dali", year: "1948",
+    text: "Odatda og'ir va kuchli deb bilinadigan fillar bu yerda ingichka, juda uzun oyoqlarda yuradi.",
+    link: "https://en.wikipedia.org/wiki/The_Elephants",
   },
   {
     key: "kiss", title: "Bo'sa", author: "Gustav Klimt", year: "1907–1908",
@@ -148,6 +185,11 @@ export const ART = [
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Johannes_Vermeer_-_The_Astronomer_-_1668.jpg/1280px-Johannes_Vermeer_-_The_Astronomer_-_1668.jpg",
   },
   {
+    title: "Xotira doimiyligining yemirilishi", author: "Salvador Dali", year: "1954",
+    text: "Dali mashhur soatli asarini 23 yildan keyin qayta chizgan. Bu safar manzarani suv bosgan.",
+    link: "https://en.wikipedia.org/wiki/The_Disintegration_of_the_Persistence_of_Memory",
+  },
+  {
     key: "jatte", title: "Grand-Jatt orolida yakshanba", author: "Jorj Syora", year: "1884–1886",
     text: "Rassom ranglarni mayda nuqtalar bilan qo'ygan, uzoqdan qaraganda ular yaxlit tusga aylanadi.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/1280px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg",
@@ -161,6 +203,11 @@ export const ART = [
     key: "ermine", title: "Oqsuvsarli xonim", author: "Leonardo da Vinchi", year: "taxminan 1489–1491",
     text: "Leonardo chizgan ayollar portretidan bizgacha faqat to'rttasi yetib kelgan, bu shulardan biri.",
     photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg/1280px-Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg",
+  },
+  {
+    title: "Dali teatr-muzeyi", author: "Salvador Dali", year: "1974",
+    text: "Figerasdagi eski teatr o'rnida Dalining o'zi yaratgan muzey. U buni “ulkan syurrealistik buyum” deb atagan.",
+    link: "https://www.salvador-dali.org/en/museums/dali-theatre-museum-in-figueres/",
   },
   {
     key: "sunflowers", title: "Kungaboqarlar", author: "Vinsent van Gog", year: "1888",
