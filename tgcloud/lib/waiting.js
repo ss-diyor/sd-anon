@@ -33,16 +33,18 @@ function sendHistory(chatId, confirmation, fact) {
 }
 
 async function sendArt(chatId, confirmation, art) {
+  const title = `“${esc(art.title)}”${art.uz ? ` (${esc(art.uz)})` : ''}`;
   const html =
     `${confirmation}\n\n${premium('🎨')} <b>Javob kelguncha:</b> ` +
-    `“${esc(art.title)}”, ${esc(art.author)}, ${esc(art.year)}\n${esc(art.text)}`;
+    `${title}, ${esc(art.author)}, ${esc(art.year)}\n${esc(art.text)}\n` +
+    `<a href="${esc(art.link)}">Wikipedia</a>`;
 
-  if (art.link) {
+  if (!art.photo) {
     await api.sendMessage({
       chat_id: chatId,
-      text: `${html}\n<a href="${esc(art.link)}">Asarni ko'rish</a>`,
+      text: html,
       parse_mode: 'HTML',
-      link_preview_options: { url: art.link, prefer_large_media: true, show_above_text: true },
+      link_preview_options: { url: art.preview ?? art.link, prefer_large_media: true, show_above_text: true },
     });
     return;
   }
