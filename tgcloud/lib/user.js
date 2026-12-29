@@ -3,6 +3,7 @@ import { OWNER_ID } from './config.js';
 import { nextEmoji, premium } from './emoji.js';
 import * as queries from './queries.js';
 import { contentPreview, esc, parseCommand } from './text.js';
+import { sendWithFact } from './waiting.js';
 
 /** Oddiy foydalanuvchidan kelgan xabar: /start yoki owner'ga yetkaziladigan xabar. */
 export async function handleUserMessage(message) {
@@ -74,9 +75,8 @@ async function forwardToOwner(message) {
   });
   await queries.setInfoMessageId(id, info.message_id);
 
-  await api.sendMessage({
-    chat_id: message.chat.id,
-    text: `${await nextEmoji('sent', message.from.id)} Xabaringiz yuborildi, tez orada javob kelib qoladi)`,
-    parse_mode: 'HTML',
-  });
+  const confirmation =
+    `${await nextEmoji('sent', message.from.id)} Xabaringiz yuborildi, tez orada javob kelib qoladi)`;
+  if (await sendWithFact(message, confirmation)) return;
+  await api.sendMessage({ chat_id: message.chat.id, text: confirmation, parse_mode: 'HTML' });
 }

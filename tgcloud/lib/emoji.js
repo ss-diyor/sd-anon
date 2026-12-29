@@ -22,6 +22,8 @@ const PREMIUM = {
   '🔗': '5375129357373165375',
   '🏷': '5222444124698853913',
   '👋': '5472055112702629499',
+  '🏛': '5359778044745622115',
+  '🎨': '5431456208487716895',
 };
 
 // <code> va tayyor <tg-emoji> ichiga tegilmaydi: ularning ichida teg bo'lishi mumkin emas.

@@ -28,6 +28,7 @@ Bot xabar olmay qolsa: `npx tgcloud webhook` holatni ko'rsatadi,
 - `tgcloud/schema.js` — baza jadvallari
 - `tgcloud/handlers/message.js` — kirish nuqtasi
 - `tgcloud/lib/` — owner va foydalanuvchi logikasi, so'rovlar, sozlama
+- `tgcloud/lib/facts.js` — javob kutayotganda chiqadigan tarix va san'at ma'lumotlari
 
 Ildizdagi va `handlers/`, `database/` papkalaridagi Python fayllar — eski
 (Railway) versiya, Serverless ularni ishlatmaydi.
