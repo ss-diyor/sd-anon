@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ma'lumotlar</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div role="tablist" aria-label="Ma'lumot turi">
+    <button type="button" role="tab" id="history-tab" aria-selected="true">Tarix <span class="count"></span></button>
+    <button type="button" role="tab" id="art-tab" aria-selected="false" tabindex="-1">San'at <span class="count"></span></button>
+  </div>
+</header>
+<main>
+  <p id="status" role="status">Yuklanmoqda…</p>
+  <section role="tabpanel" id="history-panel" aria-labelledby="history-tab" tabindex="0"><ol id="history"></ol></section>
+  <section role="tabpanel" id="art-panel" aria-labelledby="art-tab" hidden><ol id="art"></ol></section>
+</main>
+</body>
+</html>

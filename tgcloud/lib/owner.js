@@ -1,5 +1,6 @@
 import { api } from 'sdk';
 import { premium } from './emoji.js';
+import { ART, HISTORY } from './facts.js';
 import * as queries from './queries.js';
 import { esc, parseCommand } from './text.js';
 
@@ -10,6 +11,7 @@ const commands = {
   stats: cmdStats,
   whois: cmdWhois,
   emoji: cmdEmoji,
+  facts: cmdFacts,
 };
 
 /** Bot egasidan kelgan xabar: komanda yoki foydalanuvchiga javob. */
@@ -21,12 +23,13 @@ export async function handleOwnerMessage(message) {
   if (message.reply_to_message) return replyToSender(message);
 }
 
-function answer(message, html) {
+function answer(message, html, extra) {
   return api.sendMessage({
     chat_id: message.chat.id,
     text: premium(html),
     parse_mode: 'HTML',
     link_preview_options: { is_disabled: true },
+    ...extra,
   });
 }
 
@@ -45,7 +48,8 @@ async function cmdStart(message) {
     '/sources — barcha manbalar statistikasi\n' +
     '/stats — umumiy statistika\n' +
     '/whois — (xabarga reply qilib) yuboruvchini bilish\n' +
-    "/emoji — premium emoji ID'sini olish");
+    "/emoji — premium emoji ID'sini olish\n" +
+    "/facts — tarix va san'at ma'lumotlarini ko'rish");
 }
 
 async function cmdNewSource(message, args) {
@@ -150,6 +154,18 @@ async function cmdEmoji(message) {
   const lines = [...emojis].slice(0, 50).map(([id, emoji]) =>
     `<tg-emoji emoji-id="${id}">${esc(emoji)}</tg-emoji> <code>${id}</code>`);
   await answer(message, lines.join('\n'));
+}
+
+/** Ro'yxat chatga yuborilmaydi: tugma uni alohida sahifada (webapp/) ochadi. */
+async function cmdFacts(message) {
+  const { id } = await api.getMe();
+  await answer(message,
+    `🏛 Tarix: ${HISTORY.length} ta\n🎨 San'at: ${ART.length} ta`,
+    {
+      reply_markup: {
+        inline_keyboard: [[{ text: "Ma'lumotlarni ochish", web_app: { url: `https://app${id}.tgcloud.ai/` } }]],
+      },
+    });
 }
 
 async function replyToSender(message) {
